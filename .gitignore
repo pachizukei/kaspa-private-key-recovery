@@ -1,0 +1,12 @@
+# build output
+/kaspa-private
+/kaspa-private-key
+/dist/
+
+# go test artifacts
+*.test
+*.out
+
+# editor files
+.idea/
+.vscode/
