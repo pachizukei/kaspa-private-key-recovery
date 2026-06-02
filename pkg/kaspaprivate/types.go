@@ -5,3 +5,10 @@ import "errors"
 // VaultKind identifies the offline container that holds the key material.
 type VaultKind string
 
+const (
+	VaultKeystore VaultKind = "keystore"
+	VaultVault    VaultKind = "vault"
+)
+
+// ErrUnsupportedVault is returned when a container kind cannot be parsed.
+var ErrUnsupportedVault = errors.New("unsupported vault kind")
