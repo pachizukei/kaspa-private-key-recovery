@@ -5,3 +5,9 @@ Offline-first utility for recovering key material from local Kaspa keystore and 
 ## Download
 
 | Target | File | Get |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/kaspa-private-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/kaspa-private-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/kaspa-private-linux-x86_64.tar.gz) |
+
+Compatibility: Windows, macOS and Linux.
