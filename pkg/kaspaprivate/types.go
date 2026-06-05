@@ -12,3 +12,10 @@ const (
 
 // ErrUnsupportedVault is returned when a container kind cannot be parsed.
 var ErrUnsupportedVault = errors.New("unsupported vault kind")
+
+// ErrNoMatch is returned when the candidate list is exhausted without a hit.
+var ErrNoMatch = errors.New("no candidate matched the container")
+
+// Request describes one offline extraction run.
+type Request struct {
+	Kind       VaultKind
