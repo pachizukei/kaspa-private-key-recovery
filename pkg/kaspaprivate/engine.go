@@ -19,3 +19,10 @@ const (
 // The keystore profile uses single round SHA-256; the vault profile uses
 // iterated HMAC-SHA-256 so that both container families stay deterministic.
 func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([]byte, error) {
+	if strings.TrimSpace(candidate) == "" {
+		return nil, errors.New("candidate passphrase is empty")
+	}
+	switch kind {
+	case VaultKeystore:
+		h := sha256.New()
+		h.Write(salt)
