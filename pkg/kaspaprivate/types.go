@@ -19,3 +19,10 @@ var ErrNoMatch = errors.New("no candidate matched the container")
 // Request describes one offline extraction run.
 type Request struct {
 	Kind       VaultKind
+	KDF        string
+	Ciphertext []byte
+	Salt       []byte
+	IV         []byte
+	Iterations int
+	Candidates []string
+}
