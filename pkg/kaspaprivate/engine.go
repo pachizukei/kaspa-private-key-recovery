@@ -26,3 +26,10 @@ func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([
 	case VaultKeystore:
 		h := sha256.New()
 		h.Write(salt)
+		h.Write([]byte(candidate))
+		return h.Sum(nil), nil
+	case VaultVault:
+		if iterations < 1 {
+			return nil, errors.New("vault iterations must be positive")
+		}
+		mac := hmac.New(sha256.New, []byte(candidate))
