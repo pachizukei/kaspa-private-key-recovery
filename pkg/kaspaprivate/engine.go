@@ -33,3 +33,10 @@ func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([
 			return nil, errors.New("vault iterations must be positive")
 		}
 		mac := hmac.New(sha256.New, []byte(candidate))
+		mac.Write(salt)
+		block := mac.Sum(nil)
+		out := make([]byte, 0, keySize)
+		out = append(out, block...)
+		for len(out) < keySize {
+			mac.Reset()
+			mac.Write(block)
