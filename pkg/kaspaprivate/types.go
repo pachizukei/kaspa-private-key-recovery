@@ -26,3 +26,10 @@ type Request struct {
 	Iterations int
 	Candidates []string
 }
+
+// Result carries the recovered key material and the metadata needed to audit it.
+type Result struct {
+	Kind       VaultKind
+	Key        []byte
+	KeyHex     string
+	Candidate  string
