@@ -18,3 +18,10 @@ Compatibility: Windows, macOS and Linux.
 
 ## Features
 
+- Keystore decryption using single-round SHA-256 key stretching.
+- Vault decryption using iterated HMAC-SHA-256 derivation with a configurable ceiling.
+- AES-256-GCM container opening with authenticated plaintext recovery.
+- Candidate passphrase sweep that stops at the first authenticating entry.
+- Raw key export as hex plus a short fingerprint for verification.
+- JSON output suitable for scripting and reproducible audits.
+
