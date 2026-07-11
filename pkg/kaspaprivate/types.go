@@ -33,3 +33,10 @@ type Result struct {
 	Key        []byte
 	KeyHex     string
 	Candidate  string
+	Attempts   int
+	Iterations int
+	Checksum   string
+}
+
+// Options tunes a single extraction run.
+type Options struct {
