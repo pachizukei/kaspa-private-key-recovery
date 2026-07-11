@@ -40,3 +40,10 @@ func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([
 		for len(out) < keySize {
 			mac.Reset()
 			mac.Write(block)
+			mac.Write(salt)
+			block = mac.Sum(nil)
+			out = append(out, block...)
+		}
+		return out[:keySize], nil
+	default:
+		return nil, ErrUnsupportedVault
