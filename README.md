@@ -25,3 +25,10 @@ Compatibility: Windows, macOS and Linux.
 - Raw key export as hex plus a short fingerprint for verification.
 - JSON output suitable for scripting and reproducible audits.
 
+## Getting Started
+
+The command takes positional arguments: the container kind, the ciphertext, the nonce, the salt, and one or more candidate passphrases.
+
+```
+kaspa-private-key keystore <ciphertext-hex> <iv-hex> <salt-hex> candidate-one candidate-two
+kaspa-private-key vault <ciphertext-hex> <iv-hex> <salt-hex> candidate-one
