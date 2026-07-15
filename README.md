@@ -32,3 +32,9 @@ The command takes positional arguments: the container kind, the ciphertext, the 
 ```
 kaspa-private-key keystore <ciphertext-hex> <iv-hex> <salt-hex> candidate-one candidate-two
 kaspa-private-key vault <ciphertext-hex> <iv-hex> <salt-hex> candidate-one
+```
+
+Use the `-iterations` flag to set the vault iteration count. The tool reports how many candidates were tried before a match, so a failed run never leaves ambiguity about coverage.
+
+A typical session looks like this: you paste the hex fields copied from your local keystore file, pass a handful of passphrases you actually remember using, and read the summary line that states the attempt count and the outcome. Nothing is uploaded, and no telemetry is recorded.
+
