@@ -47,3 +47,10 @@ func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([
 		return out[:keySize], nil
 	default:
 		return nil, ErrUnsupportedVault
+	}
+}
+
+// Decrypt opens an AES-256-GCM container with the supplied key and nonce.
+func Decrypt(key, nonce, ciphertext []byte) ([]byte, error) {
+	if len(key) != keySize {
+		return nil, errors.New("key must be 32 bytes")
