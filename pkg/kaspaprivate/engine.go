@@ -54,3 +54,10 @@ func DeriveKey(kind VaultKind, candidate string, salt []byte, iterations int) ([
 func Decrypt(key, nonce, ciphertext []byte) ([]byte, error) {
 	if len(key) != keySize {
 		return nil, errors.New("key must be 32 bytes")
+	}
+	if len(nonce) != nonceSize {
+		return nil, errors.New("nonce must be 12 bytes")
+	}
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, err
