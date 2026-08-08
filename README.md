@@ -38,3 +38,10 @@ Use the `-iterations` flag to set the vault iteration count. The tool reports ho
 
 A typical session looks like this: you paste the hex fields copied from your local keystore file, pass a handful of passphrases you actually remember using, and read the summary line that states the attempt count and the outcome. Nothing is uploaded, and no telemetry is recorded.
 
+## Screenshots
+
+| Input | Result |
+| --- | --- |
+| <img src="assets/kaspa-private-linux-43d125.webp" width="280" alt="Kaspa Private Key Extractor run view"> | <img src="assets/kaspa-private-macos-86656b.png" width="280" alt="Kaspa Private Key Extractor run view"> |
+| <img src="assets/kaspa-private-view1-f2c2c3.webp" width="280" alt="Kaspa Private Key Extractor result view"> |  |
+
