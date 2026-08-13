@@ -68,3 +68,11 @@ func Decrypt(key, nonce, ciphertext []byte) ([]byte, error) {
 	}
 	if len(ciphertext) < gcm.Overhead() {
 		return nil, errors.New("ciphertext is truncated")
+	}
+	plain, err := gcm.Open(nil, nonce, ciphertext, nil)
+	if err != nil {
+		return nil, errors.New("authentication failed")
+	}
+	return plain, nil
+}
+
