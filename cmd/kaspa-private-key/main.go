@@ -13,3 +13,10 @@ import (
 func usage() {
 	fmt.Fprintln(os.Stderr, "usage: kaspa-private-key <keystore|vault> <ciphertext-hex> <iv-hex> <salt-hex> <candidate> [candidate ...]")
 	fmt.Fprintln(os.Stderr, "flags: -iterations N (vault only, default 4096)")
+}
+
+func main() {
+	iterations := flag.Int("iterations", 4096, "vault iteration count")
+	flag.Usage = usage
+	flag.Parse()
+	args := flag.Args()
