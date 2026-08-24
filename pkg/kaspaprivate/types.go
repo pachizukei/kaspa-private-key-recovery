@@ -40,3 +40,10 @@ type Result struct {
 
 // Options tunes a single extraction run.
 type Options struct {
+	MaxIterations int
+}
+
+// DefaultOptions returns conservative offline limits.
+func DefaultOptions() Options {
+	return Options{MaxIterations: 2000000}
+}
