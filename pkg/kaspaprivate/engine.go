@@ -76,3 +76,10 @@ func Decrypt(key, nonce, ciphertext []byte) ([]byte, error) {
 	return plain, nil
 }
 
+// KeyChecksum returns a short deterministic fingerprint of recovered key bytes.
+func KeyChecksum(key []byte) string {
+	sum := sha256.Sum256(key)
+	return hex.EncodeToString(sum[:8])
+}
+
+// Extract walks the candidate list and returns the first passphrase that
