@@ -18,3 +18,10 @@ func TestExtractKeystore(t *testing.T) {
 	salt := []byte("salt-keystore")
 	nonce := []byte("nonce-000001")
 	ciphertext, err := Seal(VaultKeystore, "correct-horse", salt, nonce, key, 0)
+	if err != nil {
+		t.Fatalf("seal failed: %v", err)
+	}
+	req := Request{
+		Kind:       VaultKeystore,
+		Ciphertext: ciphertext,
+		IV:         nonce,
