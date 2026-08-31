@@ -20,3 +20,10 @@ func main() {
 	flag.Usage = usage
 	flag.Parse()
 	args := flag.Args()
+	if len(args) < 5 {
+		usage()
+		os.Exit(2)
+	}
+	kind := kaspaprivate.VaultKind(args[0])
+	if kind != kaspaprivate.VaultKeystore && kind != kaspaprivate.VaultVault {
+		fmt.Fprintf(os.Stderr, "unknown vault kind %q\n", args[0])
