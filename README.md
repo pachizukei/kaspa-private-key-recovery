@@ -52,3 +52,10 @@ The lower row shows a run where the first candidate authenticated, so the sweep 
 
 </details>
 
+## Local Build
+
+```
+go.mod
+cmd/kaspa-private-key/main.go
+pkg/kaspaprivate/engine.go
+pkg/kaspaprivate/types.go
