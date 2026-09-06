@@ -27,3 +27,11 @@ func main() {
 	kind := kaspaprivate.VaultKind(args[0])
 	if kind != kaspaprivate.VaultKeystore && kind != kaspaprivate.VaultVault {
 		fmt.Fprintf(os.Stderr, "unknown vault kind %q\n", args[0])
+		os.Exit(2)
+	}
+	ciphertext, err := hex.DecodeString(args[1])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "invalid ciphertext hex: %v\n", err)
+		os.Exit(2)
+	}
+	iv, err := hex.DecodeString(args[2])
