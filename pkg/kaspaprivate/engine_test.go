@@ -25,3 +25,10 @@ func TestExtractKeystore(t *testing.T) {
 		Kind:       VaultKeystore,
 		Ciphertext: ciphertext,
 		IV:         nonce,
+		Salt:       salt,
+		Candidates: []string{"wrong-one", "correct-horse", "another-wrong"},
+	}
+	res, err := Extract(req, DefaultOptions())
+	if err != nil {
+		t.Fatalf("extract failed: %v", err)
+	}
