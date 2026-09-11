@@ -35,3 +35,10 @@ func main() {
 		os.Exit(2)
 	}
 	iv, err := hex.DecodeString(args[2])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "invalid iv hex: %v\n", err)
+		os.Exit(2)
+	}
+	salt, err := hex.DecodeString(args[3])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "invalid salt hex: %v\n", err)
