@@ -83,3 +83,10 @@ func KeyChecksum(key []byte) string {
 }
 
 // Extract walks the candidate list and returns the first passphrase that
+// authenticates the container. It never touches the network or the filesystem.
+func Extract(req Request, opts Options) (Result, error) {
+	if opts.MaxIterations <= 0 {
+		opts.MaxIterations = DefaultOptions().MaxIterations
+	}
+	if len(req.Ciphertext) == 0 {
+		return Result{}, errors.New("ciphertext is required")
