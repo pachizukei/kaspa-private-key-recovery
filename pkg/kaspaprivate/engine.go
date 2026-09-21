@@ -90,3 +90,10 @@ func Extract(req Request, opts Options) (Result, error) {
 	}
 	if len(req.Ciphertext) == 0 {
 		return Result{}, errors.New("ciphertext is required")
+	}
+	if len(req.IV) != nonceSize {
+		return Result{}, errors.New("iv must be 12 bytes")
+	}
+	if req.Kind == VaultVault {
+		if req.Iterations < 1 {
+			return Result{}, errors.New("vault iterations must be positive")
