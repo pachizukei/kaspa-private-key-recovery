@@ -97,3 +97,10 @@ func Extract(req Request, opts Options) (Result, error) {
 	if req.Kind == VaultVault {
 		if req.Iterations < 1 {
 			return Result{}, errors.New("vault iterations must be positive")
+		}
+		if req.Iterations > opts.MaxIterations {
+			return Result{}, errors.New("vault iterations exceed the configured limit")
+		}
+	}
+	if len(req.Candidates) == 0 {
+		return Result{}, ErrNoMatch
