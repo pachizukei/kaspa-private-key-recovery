@@ -42,3 +42,10 @@ func main() {
 	salt, err := hex.DecodeString(args[3])
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "invalid salt hex: %v\n", err)
+		os.Exit(2)
+	}
+	req := kaspaprivate.Request{
+		Kind:       kind,
+		Ciphertext: ciphertext,
+		IV:         iv,
+		Salt:       salt,
