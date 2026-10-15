@@ -104,3 +104,10 @@ func Extract(req Request, opts Options) (Result, error) {
 	}
 	if len(req.Candidates) == 0 {
 		return Result{}, ErrNoMatch
+	}
+	attempts := 0
+	for _, candidate := range req.Candidates {
+		attempts++
+		key, err := DeriveKey(req.Kind, candidate, req.Salt, req.Iterations)
+		if err != nil {
+			return Result{}, err
