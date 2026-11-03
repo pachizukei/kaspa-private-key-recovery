@@ -59,3 +59,9 @@ go.mod
 cmd/kaspa-private-key/main.go
 pkg/kaspaprivate/engine.go
 pkg/kaspaprivate/types.go
+pkg/kaspaprivate/engine_test.go
+```
+
+```
+go test ./...
+go build ./...
