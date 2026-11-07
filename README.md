@@ -65,3 +65,10 @@ pkg/kaspaprivate/engine_test.go
 ```
 go test ./...
 go build ./...
+```
+
+The module has no third-party dependencies, so the standard Go toolchain is enough to build and test the binary. Run the test suite before building a release so that the container profiles and the candidate sweep stay covered.
+
+## Limitations
+
+Recovery time grows linearly with the candidate list and with the vault iteration count. The tool only opens containers whose format matches the built-in profiles; it does not scan disks, guess from dictionaries on its own, or contact any remote service. Recovered key material is written to standard output, so run it on a machine you control and clear your terminal history afterwards. Provided under the MIT license, see `LICENSE`.
