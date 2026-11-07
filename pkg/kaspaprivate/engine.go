@@ -111,3 +111,10 @@ func Extract(req Request, opts Options) (Result, error) {
 		key, err := DeriveKey(req.Kind, candidate, req.Salt, req.Iterations)
 		if err != nil {
 			return Result{}, err
+		}
+		plain, err := Decrypt(key, req.IV, req.Ciphertext)
+		if err != nil {
+			continue
+		}
+		return Result{
+			Kind:       req.Kind,
