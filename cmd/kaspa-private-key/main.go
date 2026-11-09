@@ -49,3 +49,11 @@ func main() {
 		Ciphertext: ciphertext,
 		IV:         iv,
 		Salt:       salt,
+		Iterations: *iterations,
+		Candidates: args[4:],
+	}
+	res, err := kaspaprivate.Extract(req, kaspaprivate.DefaultOptions())
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "extraction failed: %v\n", err)
+		os.Exit(1)
+	}
