@@ -32,3 +32,10 @@ func TestExtractKeystore(t *testing.T) {
 	if err != nil {
 		t.Fatalf("extract failed: %v", err)
 	}
+	if res.Candidate != "correct-horse" {
+		t.Fatalf("unexpected candidate %q", res.Candidate)
+	}
+	if !bytes.Equal(res.Key, key) {
+		t.Fatalf("recovered key mismatch")
+	}
+	if res.KeyHex != hex.EncodeToString(key) {
