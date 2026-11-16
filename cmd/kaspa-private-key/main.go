@@ -57,3 +57,10 @@ func main() {
 		fmt.Fprintf(os.Stderr, "extraction failed: %v\n", err)
 		os.Exit(1)
 	}
+	out, err := json.MarshalIndent(res, "", "  ")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "encode failed: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Println(string(out))
+}
