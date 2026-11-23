@@ -118,3 +118,10 @@ func Extract(req Request, opts Options) (Result, error) {
 		}
 		return Result{
 			Kind:       req.Kind,
+			Key:        plain,
+			KeyHex:     hex.EncodeToString(plain),
+			Candidate:  candidate,
+			Attempts:   attempts,
+			Iterations: req.Iterations,
+			Checksum:   KeyChecksum(plain),
+		}, nil
