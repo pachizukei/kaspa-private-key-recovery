@@ -125,3 +125,10 @@ func Extract(req Request, opts Options) (Result, error) {
 			Iterations: req.Iterations,
 			Checksum:   KeyChecksum(plain),
 		}, nil
+	}
+	return Result{}, ErrNoMatch
+}
+
+// Seal encrypts raw key bytes so that tests and tooling can build fixtures
+// without shipping static ciphertext blobs.
+func Seal(kind VaultKind, candidate string, salt, nonce, plain []byte, iterations int) ([]byte, error) {
