@@ -132,3 +132,10 @@ func Extract(req Request, opts Options) (Result, error) {
 // Seal encrypts raw key bytes so that tests and tooling can build fixtures
 // without shipping static ciphertext blobs.
 func Seal(kind VaultKind, candidate string, salt, nonce, plain []byte, iterations int) ([]byte, error) {
+	key, err := DeriveKey(kind, candidate, salt, iterations)
+	if err != nil {
+		return nil, err
+	}
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, err
