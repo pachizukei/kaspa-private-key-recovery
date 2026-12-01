@@ -139,3 +139,10 @@ func Seal(kind VaultKind, candidate string, salt, nonce, plain []byte, iteration
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return nil, err
+	}
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, err
+	}
+	return gcm.Seal(nil, nonce, plain, nil), nil
+}
