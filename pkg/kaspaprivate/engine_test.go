@@ -39,3 +39,10 @@ func TestExtractKeystore(t *testing.T) {
 		t.Fatalf("recovered key mismatch")
 	}
 	if res.KeyHex != hex.EncodeToString(key) {
+		t.Fatalf("key hex mismatch")
+	}
+	if res.Attempts != 2 {
+		t.Fatalf("expected 2 attempts, got %d", res.Attempts)
+	}
+	if res.Checksum != KeyChecksum(key) {
+		t.Fatalf("checksum mismatch")
