@@ -46,3 +46,10 @@ func TestExtractKeystore(t *testing.T) {
 	}
 	if res.Checksum != KeyChecksum(key) {
 		t.Fatalf("checksum mismatch")
+	}
+}
+
+func TestExtractVaultNoMatch(t *testing.T) {
+	key := sampleKey()
+	salt := []byte("salt-vault")
+	nonce := []byte("nonce-000002")
