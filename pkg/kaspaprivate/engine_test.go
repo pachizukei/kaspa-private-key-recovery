@@ -53,3 +53,10 @@ func TestExtractVaultNoMatch(t *testing.T) {
 	key := sampleKey()
 	salt := []byte("salt-vault")
 	nonce := []byte("nonce-000002")
+	ciphertext, err := Seal(VaultVault, "vault-passphrase", salt, nonce, key, 64)
+	if err != nil {
+		t.Fatalf("seal failed: %v", err)
+	}
+	req := Request{
+		Kind:       VaultVault,
+		Ciphertext: ciphertext,
