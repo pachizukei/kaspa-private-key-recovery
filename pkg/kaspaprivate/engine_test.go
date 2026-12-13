@@ -60,3 +60,9 @@ func TestExtractVaultNoMatch(t *testing.T) {
 	req := Request{
 		Kind:       VaultVault,
 		Ciphertext: ciphertext,
+		IV:         nonce,
+		Salt:       salt,
+		Iterations: 64,
+		Candidates: []string{"nope", "still-nope"},
+	}
+	if _, err := Extract(req, DefaultOptions()); !errors.Is(err, ErrNoMatch) {
