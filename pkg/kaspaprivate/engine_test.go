@@ -66,3 +66,10 @@ func TestExtractVaultNoMatch(t *testing.T) {
 		Candidates: []string{"nope", "still-nope"},
 	}
 	if _, err := Extract(req, DefaultOptions()); !errors.Is(err, ErrNoMatch) {
+		t.Fatalf("expected ErrNoMatch, got %v", err)
+	}
+	req.Candidates = []string{"vault-passphrase"}
+	res, err := Extract(req, DefaultOptions())
+	if err != nil {
+		t.Fatalf("extract failed: %v", err)
+	}
