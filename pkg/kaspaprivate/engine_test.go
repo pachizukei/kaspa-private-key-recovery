@@ -73,3 +73,10 @@ func TestExtractVaultNoMatch(t *testing.T) {
 	if err != nil {
 		t.Fatalf("extract failed: %v", err)
 	}
+	if !bytes.Equal(res.Key, key) {
+		t.Fatalf("recovered vault key mismatch")
+	}
+	if res.Iterations != 64 {
+		t.Fatalf("expected 64 iterations, got %d", res.Iterations)
+	}
+}
